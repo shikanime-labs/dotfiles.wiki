@@ -2,7 +2,7 @@
 
 # Dotfiles — Operations
 
-## Deploy
+## Deployment
 
 ```sh
 ansible-playbook -i inventory/hosts.yaml playbooks/dotfiles.yaml
@@ -12,12 +12,12 @@ ansible-playbook -i inventory/hosts.yaml playbooks/dotfiles.yaml
 
 | Host      | OS      | Operator | Archetype                     |
 | --------- | ------- | -------- | ----------------------------- |
-| telsha    | darwin  | 21O      | The Strict Guardian (ISTJ)    |
-| kaltashar | darwin  | 11O      | The Logistics Anchor (ISTJ)   |
-| ishtar    | windows | 17O      | The Flight-Bay Analyst (ESFJ) |
+| telsha    | darwin  | 21O      | The Strict Guardian, ISTJ     |
+| kaltashar | darwin  | 11O      | The Logistics Anchor, ISTJ    |
+| ishtar    | windows | 17O      | The Flight-Bay Analyst, ESFJ  |
 
-`hermes_soul_operator` (host_vars) selects the SOUL profile by filename
-`soul-<operator>.md`.
+The `hermes_soul_operator` value in host_vars selects the SOUL profile by
+filename `soul-<operator>.md`.
 
 ## Secrets
 
@@ -30,10 +30,10 @@ ansible-playbook ... --extra-vars @secrets.yaml
 
 Keys include `DISCORD_BOT_TOKEN`, `DISCORD_ALLOWED_USERS`, `MATRIX_HOMESERVER`,
 `API_SERVER_KEY`, `GOOGLE_API_KEY`, `GITHUB_TOKEN`, `DISCORD_HOME_CHANNEL`.
-Never commit private key material (age, SSH, GPG).
+Never commit age, SSH, or GPG private key material.
 
-## Workflow notes
+## Workflow Notes
 
-- `main` requires signed commits; sign with an SSH or GPG key registered as a
+- `main` requires signed commits. Sign with an SSH or GPG key registered as a
   GitHub signing key.
 - Plain `gh pr` flow — the org removed ghstack entirely.
