@@ -37,3 +37,5 @@ Never commit age, SSH, or GPG private key material.
 - `main` requires signed commits. Sign with an SSH or GPG key registered as a
   GitHub signing key.
 - Plain `gh pr` flow — the org removed ghstack entirely.
+- PRs use the org default template from `shikanime-labs/.github`; the repo
+  ships no local template.
