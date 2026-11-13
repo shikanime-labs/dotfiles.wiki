@@ -25,6 +25,24 @@ Ansible layout, single role:
 - `playbooks/dotfiles.yaml` — the converge playbook for all hosts with the
   dotfiles role
 
+## dsh patch layer
+
+`roles/dotfiles/files/dsh/` holds one patch file per dsh profile
+(`cordis-desktop.patch.yml`, `cordis-headless.patch.yml`). The playbook
+copies each to `~/.dsh/profiles/<profile>/cordis.patch.yml`, where it is
+applied after every bundle layer as a top-level array of loader patch
+entries (id-targeted config overrides, disables, insert lists).
+
+The `dsh-llm-pi-ai` inference provider rejects any route whose models are
+not declared in the patch file: the model list is the supported mechanism,
+not dynamic `/v1/models` discovery. When the inference gateway
+(`https://inference.i.shikanime.studio/v1`) adds or removes a route, the
+provider's `models:` list in both patch files must follow — ids byte-equal
+to the gateway's route rules, each with its `contextWindow`. Recent
+example: the Hetzner models (`Qwen/Qwen3.6-35B-A3B-FP8`, `Qwen3.8-27B`,
+262,144-token context) were added and the decommissioned
+`mistral/labs-leanstral-1-5` dropped in the same window.
+
 ## Shell Split Rationale
 
 `zprofile.j2` runs once per login shell and owns the base environment: the
