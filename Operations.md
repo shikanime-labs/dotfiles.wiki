@@ -39,3 +39,7 @@ Never commit age, SSH, or GPG private key material.
 - Plain `gh pr` flow — the org removed ghstack entirely.
 - PRs use the org default template from `shikanime-labs/.github`; the repo
   ships no local template.
+- Bot-authored PRs (Renovate, agent-generated): the reviewer takes the
+  lead. The bot author never acts on review comments, so apply the verdict
+  at review time — merge clean PRs, fix or close broken ones — instead of
+  commenting and waiting. Canonical rule in `AGENTS.md` (GitHub PRs).
